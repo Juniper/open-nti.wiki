@@ -17,6 +17,10 @@ The best solution is to use TCPDUMP inside the container
 ```
 ./docker.cli.sh
 tcpdump -i eth0 -n dst port <dest port number>
+
+RPF check might be a problem if you see incoming packets in A but not in B. 
+If you e.g. use Src IP for which there is no route entry on host OS (Ubuntu 
+does RPF check as default), packets would be discarded.
 ```
 
 ### C - Check Fluentd
